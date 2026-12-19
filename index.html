@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТЖБ №2 · Математика · 5Ә</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#d5d9e0;--bg:#f4f3ef;--paper:#fff;--accent:#1f3a5f;--accent2:#2c5282;--soft:#eef2f7;--warn:#8a5a00;--warnbg:#fff6e0;--bad:#9b2c2c;--badbg:#fdecec;--ok:#2f6b3a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:var(--accent);margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px}
+.hidden{display:none!important}
+.doc-head{text-align:center;border-bottom:2px solid var(--accent);padding-bottom:14px;margin-bottom:18px}
+.doc-head .small{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.doc-head h1{font-size:1.55rem;margin:6px 0 4px}
+.doc-head h2{font-size:1.1rem;color:var(--ink)}
+table.meta{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:.95rem}
+table.meta td{border:1px solid var(--line);padding:7px 10px;vertical-align:top}
+table.meta td:first-child{width:38%;background:var(--soft);color:var(--muted)}
+.field{margin-bottom:16px}
+.field label.lbl{display:block;font-weight:600;margin-bottom:6px}
+.field input[type=text],.field select{width:100%;font-size:1rem;padding:11px 12px;border:1px solid #b9c0cc;border-radius:5px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.ans:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.hint{font-size:.85rem;color:var(--muted);margin-top:4px}
+.seg{display:flex;gap:10px}
+.seg label{flex:1;border:1px solid #b9c0cc;border-radius:5px;padding:11px;text-align:center;cursor:pointer;background:#fff}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label.sel{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:600}
+.rules{background:var(--soft);border-left:3px solid var(--accent);padding:12px 14px 12px 30px;margin:0 0 18px;font-size:.92rem}
+.rules li{margin:3px 0}
+.btn{font:inherit;font-size:1rem;padding:11px 20px;border-radius:5px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn:disabled{background:#aeb5c0;border-color:#aeb5c0;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn.block{width:100%}
+.note{border:1px solid var(--line);border-radius:5px;padding:12px 14px;margin-bottom:16px;font-size:.93rem}
+.note.warn{background:var(--warnbg);border-color:#e8cf91;color:#5a3d00}
+/* Тест */
+.bar{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff}
+.bar .in{max-width:780px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar .who{flex:1;min-width:150px;font-size:.9rem;line-height:1.3}
+.bar .who b{display:block;font-weight:600}
+.timer{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:600;padding:3px 10px;border:1px solid rgba(255,255,255,.5);border-radius:4px}
+.timer.low{background:#fff;color:var(--bad)}
+.prog{font-size:.85rem;opacity:.9}
+.pager{display:flex;gap:6px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+.pager button{font:inherit;width:40px;height:36px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}
+.pager button.cur{border-color:var(--accent);background:var(--accent);color:#fff}
+.pager button.done{border-color:var(--accent2)}
+.pager button.done:not(.cur){background:var(--soft)}
+.page-title{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.task{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-bottom:14px}
+.task .th{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+.task .th h3{font-size:1.05rem}
+.task .pts{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.task .txt{margin-bottom:10px;font-size:1.05rem}
+.item{margin:10px 0 14px}
+.item .il{margin-bottom:6px;font-size:1.05rem}
+.opts{display:grid;gap:8px}
+.opts.cmp{grid-template-columns:repeat(3,1fr);max-width:300px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:5px;padding:9px 12px;cursor:pointer;background:#fff;min-height:44px}
+.opts.cmp .opt{justify-content:center;font-size:1.3rem;font-weight:600}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .mk{width:18px;height:18px;border:1.5px solid #8a93a3;border-radius:50%;flex:none;position:relative}
+.opts.cmp .opt .mk{display:none}
+.opt.sel{border-color:var(--accent);background:var(--soft)}
+.opt.sel .mk{border-color:var(--accent)}
+.opt.sel .mk::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.opt .let{color:var(--muted);min-width:18px}
+.ans{font:inherit;font-size:1.2rem;width:100%;max-width:280px;padding:10px 12px;border:1px solid #b9c0cc;border-radius:5px;letter-spacing:.03em}
+.keys{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.keys button{font:inherit;min-width:48px;height:40px;padding:0 12px;border:1px solid #b9c0cc;background:#f7f8fa;border-radius:5px;cursor:pointer;font-size:1.05rem;color:var(--ink);touch-action:manipulation}
+.keys button:active{background:var(--soft)}
+.preview{font-size:.9rem;color:var(--muted);margin-top:6px;min-height:1.6em}
+.preview.err{color:var(--bad)}
+.navb{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.navb .btn{flex:1}
+/* Бөлшек */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.mx{white-space:nowrap}
+/* Модаль */
+.modal{position:fixed;inset:0;background:rgba(20,28,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .box{background:#fff;border-radius:6px;max-width:460px;width:100%;padding:20px 22px;border-top:4px solid var(--accent)}
+.modal .box.warn{border-top-color:var(--bad)}
+.modal h3{margin-bottom:8px}
+.modal .box.warn h3{color:var(--bad)}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+/* Нәтиже */
+.res{text-align:center}
+.res .score{font-family:Georgia,serif;font-size:3rem;color:var(--accent);margin:8px 0}
+.res table{margin:14px auto 0;border-collapse:collapse;font-size:.95rem}
+.res td{border:1px solid var(--line);padding:6px 12px;text-align:left}
+.res td:first-child{background:var(--soft);color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:14px}
+@media (max-width:520px){.card{padding:16px}.wrap{padding:10px}.task{padding:14px}.doc-head h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+
+<!-- ====== БАСТАПҚЫ ТЕРЕЗЕ ====== -->
+<div id="scrStart" class="wrap">
+  <div class="card">
+    <div class="doc-head">
+      <div class="small">Тоқсандық жиынтық бағалау · 2-тоқсан</div>
+      <h1>ТЖБ №2</h1>
+      <h2>Тақырып: «Жай бөлшектерге амалдар қолдану»</h2>
+    </div>
+    <table class="meta">
+      <tr><td>Пән</td><td id="mSubject"></td></tr>
+      <tr><td>Сынып</td><td>5Ә</td></tr>
+      <tr><td>Орындау уақыты</td><td>40 минут</td></tr>
+      <tr><td>Максималды балл</td><td>20 балл</td></tr>
+      <tr><td>Мұғалім</td><td id="mTeacher"></td></tr>
+    </table>
+
+    <div id="resumeBox" class="note warn hidden"></div>
+    <div id="infoBox" class="note hidden"></div>
+
+    <div class="field">
+      <label class="lbl" for="fio">Тегі, аты</label>
+      <input type="text" id="fio" autocomplete="off" placeholder="Введите ФИ">
+      <div class="hint">Тегіңіз бен атыңызды толық жазыңыз.</div>
+    </div>
+    <div class="field">
+      <label class="lbl" for="cls">Сынып</label>
+      <select id="cls">
+        <option value="">— Сыныпты таңдаңыз —</option>
+        <option value="5Ә">5Ә</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="lbl" style="display:block;font-weight:600;margin-bottom:6px">Нұсқа</span>
+      <div class="seg" id="varSeg">
+        <label><input type="radio" name="var" value="1">1-нұсқа</label>
+        <label><input type="radio" name="var" value="2">2-нұсқа</label>
+      </div>
+    </div>
+
+    <ol class="rules">
+      <li>Тест 5 беттен, 15 тапсырмадан тұрады. Барлығы — 20 балл.</li>
+      <li>Уақыт 40 минут. Уақыт біткенде тест автоматты түрде аяқталады.</li>
+      <li>Тест кезінде басқа бетке, қосымшаға өтуге немесе бетті жасыруға болмайды. <b>Әр шыққан сайын қорытынды баға 1 баллға төмендетіледі.</b></li>
+      <li>«Келесі» батырмасын басқан сәттен бастап талпыныс тіркеледі. Бетті жауып, қайта кіру — жаңа талпыныс болып есептеледі.</li>
+      <li>Бөлшекті <b>3/4</b>, аралас санды <b>2 3/4</b> түрінде жазыңыз (бүтін бөлік, бос орын, бөлшек). Жауаптың астындағы «/», «−», «бос орын» батырмаларын пайдаланыңыз.</li>
+    </ol>
+
+    <button class="btn block" id="btnNext" disabled>Келесі</button>
+  </div>
+  <footer id="footStart"></footer>
+</div>
+
+<!-- ====== ТЕСТ ====== -->
+<div id="scrTest" class="hidden">
+  <div class="bar"><div class="in">
+    <div class="who"><b id="bWho"></b><span id="bVar"></span></div>
+    <div class="prog" id="bProg"></div>
+    <div class="timer" id="bTimer">40:00</div>
+  </div></div>
+  <div class="wrap">
+    <div class="pager" id="pager"></div>
+    <div class="page-title" id="pageTitle"></div>
+    <div id="pageBody"></div>
+    <div class="navb">
+      <button class="btn ghost" id="btnPrev">← Артқа</button>
+      <button class="btn" id="btnFwd">Келесі →</button>
+    </div>
+  </div>
+  <footer>Математика · 5Ә · ТЖБ №2</footer>
+</div>
+
+<!-- ====== НӘТИЖЕ ====== -->
+<div id="scrResult" class="wrap hidden">
+  <div class="card res" id="resBody"></div>
+  <footer>Математика · 5Ә · ТЖБ №2</footer>
+</div>
+
+<div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+
+<script>
+/* ================= БАПТАУЛАР ================= */
+const CONFIG = {
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbymTuUqzoxHdrU6T6-i2W915dz9H5M9FmFDftWa9B0p3F3jgfTH6PO0Hb21p3QryHSE5A/exec',   // Apps Script веб-қосымшасының сілтемесі
+  SUBJECT: 'Математика',
+  TEACHER: 'Математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы',
+  TEST_ID: 'TJB2_MATH_5A',
+  DURATION_MIN: 40,
+  MAX: 20,
+  PENALTY: 1,          // әр жасыру үшін алынатын балл
+  PAGES: 5
+};
+const PFX = 'tjb2_m5a_';
+
+/* ================= ТАПСЫРМАЛАР =================
+   [a/b] — бөлшек, [w a/b] — аралас сан.  Әр item = 1 балл. */
+const Q = {
+ 1: [
+  {no:1,page:1,text:'[3/4] және [5/6] бөлшектерінің ең кіші ортақ бөлімін табыңыз.',
+   items:[{k:'1',type:'choice',opts:['24','12','10','6']}]},
+  {no:2,page:1,text:'Бөлшектерді салыстырыңыз. Дұрыс таңбаны таңдаңыз.',
+   items:[{k:'2а',label:'а) [5/8] … [7/12]',type:'cmp',opts:['>','<','=']},
+          {k:'2ә',label:'ә) [3 2/5] … [3 3/7]',type:'cmp',opts:['>','<','=']}]},
+  {no:3,page:1,text:'[1/2], [2/3], [5/12] бөлшектерін өсу ретімен орналастырыңыз.',
+   items:[{k:'3',type:'choice',opts:['[1/2]; [5/12]; [2/3]','[5/12]; [1/2]; [2/3]','[2/3]; [1/2]; [5/12]','[5/12]; [2/3]; [1/2]']}]},
+
+  {no:4,page:2,text:'Есептеңіз: [5/11] + [4/11]',items:[{k:'4',type:'num'}]},
+  {no:5,page:2,text:'Есептеңіз: [7/9] − [2/9]',items:[{k:'5',type:'num'}]},
+  {no:6,page:2,text:'Есептеңіз:',
+   items:[{k:'6а',label:'а) [3/4] + [1/6]',type:'num'},{k:'6ә',label:'ә) [5/6] − [4/9]',type:'num'}]},
+
+  {no:7,page:3,text:'Натурал саннан бөлшекті азайтыңыз: 5\u00a0−\u00a0[3/7]',items:[{k:'7',type:'num'}]},
+  {no:8,page:3,text:'Аралас сандарға амалдар орындаңыз:',
+   items:[{k:'8а',label:'а) [2 3/8] + [1 1/4]',type:'num'},{k:'8ә',label:'ә) [6 1/3] − [2 3/4]',type:'num'}]},
+  {no:9,page:3,text:'Саяхатшы бірінші күні [3 2/5] км жүрді, ал екінші күні біріншіден [1 3/10] км кем жүрді.',
+   items:[{k:'9а',label:'а) Саяхатшы екінші күні неше километр жүрді?',type:'num'},
+          {k:'9ә',label:'ә) Екі күнде барлығы неше километр жүрді?',type:'num'}]},
+
+  {no:10,page:4,text:'Көбейтіндіні табыңыз: [4/9] · [3/8]',items:[{k:'10',type:'num'}]},
+  {no:11,page:4,text:'Көбейтіндіні табыңыз: [2 1/4] · [1 1/3]',items:[{k:'11',type:'num'}]},
+  {no:12,page:4,text:'[2 3/5] санына кері санды табыңыз.',
+   items:[{k:'12',type:'choice',opts:['[13/5]','[5/13]','[2/13]','[5/3]']}]},
+
+  {no:13,page:5,text:'Бөліндіні табыңыз: [5/6] : [10/9]',items:[{k:'13',type:'num'}]},
+  {no:14,page:5,text:'Бөліндіні табыңыз: [3 3/4] : [1 1/2]',items:[{k:'14',type:'num'}]},
+  {no:15,page:5,text:'[7 1/2] кг алманы әрқайсысына [3/4] кг-нан пакеттерге салды.',
+   items:[{k:'15а',label:'а) Неше пакет шықты?',type:'num'},
+          {k:'15ә',label:'ә) Барлық алманың [2/5] бөлігі — жасыл алма. Жасыл алма неше килограмм?',type:'num'}]}
+ ],
+ 2: [
+  {no:1,page:1,text:'[5/6] және [4/9] бөлшектерінің ең кіші ортақ бөлімін табыңыз.',
+   items:[{k:'1',type:'choice',opts:['36','54','18','9']}]},
+  {no:2,page:1,text:'Бөлшектерді салыстырыңыз. Дұрыс таңбаны таңдаңыз.',
+   items:[{k:'2а',label:'а) [7/10] … [11/15]',type:'cmp',opts:['>','<','=']},
+          {k:'2ә',label:'ә) [4 5/6] … [4 7/9]',type:'cmp',opts:['>','<','=']}]},
+  {no:3,page:1,text:'[3/4], [5/8], [2/3] бөлшектерін өсу ретімен орналастырыңыз.',
+   items:[{k:'3',type:'choice',opts:['[2/3]; [5/8]; [3/4]','[3/4]; [2/3]; [5/8]','[5/8]; [3/4]; [2/3]','[5/8]; [2/3]; [3/4]']}]},
+
+  {no:4,page:2,text:'Есептеңіз: [4/13] + [6/13]',items:[{k:'4',type:'num'}]},
+  {no:5,page:2,text:'Есептеңіз: [11/15] − [4/15]',items:[{k:'5',type:'num'}]},
+  {no:6,page:2,text:'Есептеңіз:',
+   items:[{k:'6а',label:'а) [2/5] + [3/10]',type:'num'},{k:'6ә',label:'ә) [7/8] − [5/12]',type:'num'}]},
+
+  {no:7,page:3,text:'Натурал саннан бөлшекті азайтыңыз: 7\u00a0−\u00a0[5/9]',items:[{k:'7',type:'num'}]},
+  {no:8,page:3,text:'Аралас сандарға амалдар орындаңыз:',
+   items:[{k:'8а',label:'а) [3 1/6] + [2 2/3]',type:'num'},{k:'8ә',label:'ә) [8 1/4] − [3 5/6]',type:'num'}]},
+  {no:9,page:3,text:'Туристер бірінші күні [4 3/8] км жүрді, ал екінші күні біріншіден [1 1/4] км кем жүрді.',
+   items:[{k:'9а',label:'а) Туристер екінші күні неше километр жүрді?',type:'num'},
+          {k:'9ә',label:'ә) Екі күнде барлығы неше километр жүрді?',type:'num'}]},
+
+  {no:10,page:4,text:'Көбейтіндіні табыңыз: [5/12] · [8/15]',items:[{k:'10',type:'num'}]},
+  {no:11,page:4,text:'Көбейтіндіні табыңыз: [3 1/3] · [2 2/5]',items:[{k:'11',type:'num'}]},
+  {no:12,page:4,text:'[3 1/4] санына кері санды табыңыз.',
+   items:[{k:'12',type:'choice',opts:['[4/13]','[13/4]','[1/13]','[4/3]']}]},
+
+  {no:13,page:5,text:'Бөліндіні табыңыз: [7/8] : [21/16]',items:[{k:'13',type:'num'}]},
+  {no:14,page:5,text:'Бөліндіні табыңыз: [4 1/2] : [1 1/8]',items:[{k:'14',type:'num'}]},
+  {no:15,page:5,text:'[6 2/3] кг печеньені әрқайсысына [5/6] кг-нан қораптарға салды.',
+   items:[{k:'15а',label:'а) Неше қорап шықты?',type:'num'},
+          {k:'15ә',label:'ә) Барлық печеньенің [3/4] бөлігі — шоколадты печенье. Шоколадты печенье неше килограмм?',type:'num'}]}
+ ]
+};
+const PAGE_TITLES = {
+  1:'Жай бөлшектерді ортақ бөлімге келтіру. Салыстыру',
+  2:'Жай бөлшектерді қосу және азайту',
+  3:'Аралас сандарды қосу және азайту',
+  4:'Көбейту. Өзара кері сандар',
+  5:'Жай бөлшектер мен аралас сандарды бөлу'
+};
+const KEYS = JSON.parse(atob('eyIxIjogeyIxIjogMSwgIjJcdTA0MzAiOiAwLCAiMlx1MDRkOSI6IDEsICIzIjogMSwgIjQiOiAiOS8xMSIsICI1IjogIjUvOSIsICI2XHUwNDMwIjogIjExLzEyIiwgIjZcdTA0ZDkiOiAiNy8xOCIsICI3IjogIjQgNC83IiwgIjhcdTA0MzAiOiAiMyA1LzgiLCAiOFx1MDRkOSI6ICIzIDcvMTIiLCAiOVx1MDQzMCI6ICIyIDEvMTAiLCAiOVx1MDRkOSI6ICI1IDEvMiIsICIxMCI6ICIxLzYiLCAiMTEiOiAiMyIsICIxMiI6IDEsICIxMyI6ICIzLzQiLCAiMTQiOiAiMiAxLzIiLCAiMTVcdTA0MzAiOiAiMTAiLCAiMTVcdTA0ZDkiOiAiMyJ9LCAiMiI6IHsiMSI6IDIsICIyXHUwNDMwIjogMSwgIjJcdTA0ZDkiOiAwLCAiMyI6IDMsICI0IjogIjEwLzEzIiwgIjUiOiAiNy8xNSIsICI2XHUwNDMwIjogIjcvMTAiLCAiNlx1MDRkOSI6ICIxMS8yNCIsICI3IjogIjYgNC85IiwgIjhcdTA0MzAiOiAiNSA1LzYiLCAiOFx1MDRkOSI6ICI0IDUvMTIiLCAiOVx1MDQzMCI6ICIzIDEvOCIsICI5XHUwNGQ5IjogIjcgMS8yIiwgIjEwIjogIjIvOSIsICIxMSI6ICI4IiwgIjEyIjogMCwgIjEzIjogIjIvMyIsICIxNCI6ICI0IiwgIjE1XHUwNDMwIjogIjgiLCAiMTVcdTA0ZDkiOiAiNSJ9fQ=='));
+
+/* ================= КӨМЕКШІ ФУНКЦИЯЛАР ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fr(s){
+  return esc(s).replace(/\[(\d+) (\d+)\/(\d+)\]|\[(\d+)\/(\d+)\]/g,(m,w,n,d,n2,d2)=> w!==undefined
+    ? `<span class="mx">${w}<span class="fr"><span>${n}</span><span>${d}</span></span></span>`
+    : `<span class="fr"><span>${n2}</span><span>${d2}</span></span>`);
+}
+const plain = s => String(s).replace(/[\[\]]/g,'');
+function lsGet(k){ try{ return localStorage.getItem(PFX+k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(PFX+k,v); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(PFX+k); }catch(e){} }
+function lsJSON(k,def){ try{ const v=lsGet(k); return v?JSON.parse(v):def; }catch(e){ return def; } }
+function getCookie(n){ const m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)')); return m?decodeURIComponent(m[1]):null; }
+function setCookie(n,v){ try{ document.cookie=n+'='+encodeURIComponent(v)+'; max-age=31536000; path=/; SameSite=Lax'; }catch(e){} }
+function uid(){ return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36)+Math.random().toString(36).slice(2,10)); }
+function mmss(ms){ const s=Math.max(0,Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+
+/* --- Сан/бөлшек талдау: "3/4", "2 3/4", "5", "0,75", "-1/2" --- */
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+function parseNum(raw){
+  if(raw===undefined||raw===null) return null;
+  let s=String(raw).replace(/[−–—]/g,'-').replace(/,/g,'.').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ').trim();
+  if(!s) return null;
+  let neg=false; if(s[0]==='-'){ neg=true; s=s.slice(1).trim(); }
+  let n,d,m;
+  if((m=s.match(/^(\d+) (\d+)\/(\d+)$/))){ d=+m[3]; if(!d) return null; n=(+m[1])*d+(+m[2]); }
+  else if((m=s.match(/^(\d+)\/(\d+)$/))){ n=+m[1]; d=+m[2]; if(!d) return null; }
+  else if((m=s.match(/^(\d+)(?:\.(\d+))?$/))){ const dec=m[2]||''; d=Math.pow(10,dec.length); n=+(m[1]+dec); }
+  else return null;
+  const g=gcd(n,d); return {n:(neg?-1:1)*n/g, d:d/g};
+}
+function ratHtml(r){
+  if(!r) return '';
+  const sign=r.n<0?'−':''; const a=Math.abs(r.n);
+  if(r.d===1) return sign+a;
+  const w=Math.floor(a/r.d), rest=a%r.d;
+  return sign+(w?w+' ':'')+fr(`[${rest}/${r.d}]`);
+}
+const eqRat=(a,b)=> a&&b && a.n*b.d===b.n*a.d;
+
+/* --- Құрылғыны анықтау --- */
+function cyrb53(str,seed=0){ let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;
+  for(let i=0;i<str.length;i++){ const ch=str.charCodeAt(i); h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677); }
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(16).padStart(14,'0'); }
+function fingerprint(){
+  const p=[navigator.userAgent,navigator.platform,navigator.language,(navigator.languages||[]).join(','),
+    screen.width+'x'+screen.height+'x'+screen.colorDepth,window.devicePixelRatio,
+    Intl.DateTimeFormat().resolvedOptions().timeZone,navigator.hardwareConcurrency,navigator.deviceMemory,navigator.maxTouchPoints];
+  try{ const c=document.createElement('canvas'); c.width=220; c.height=40; const x=c.getContext('2d');
+    x.textBaseline='top'; x.font='16px Arial'; x.fillStyle='#f60'; x.fillRect(100,1,60,20);
+    x.fillStyle='#069'; x.fillText('ТЖБ5Ә ⅞ fp',2,4); x.fillStyle='rgba(102,204,0,.7)'; x.fillText('ТЖБ5Ә ⅞ fp',4,8);
+    p.push(c.toDataURL()); }catch(e){}
+  try{ const g=document.createElement('canvas').getContext('webgl'); const i=g&&g.getExtension('WEBGL_debug_renderer_info');
+    if(i){ p.push(g.getParameter(i.UNMASKED_VENDOR_WEBGL), g.getParameter(i.UNMASKED_RENDERER_WEBGL)); } }catch(e){}
+  return 'FP-'+cyrb53(p.join('||'));
+}
+function deviceId(){
+  let id=lsGet('dev')||getCookie(PFX+'dev');
+  if(!id) id='D-'+uid();
+  lsSet('dev',id); setCookie(PFX+'dev',id);
+  return id;
+}
+
+/* ================= ДЕРЕКТЕРДІ ЖІБЕРУ (кезек арқылы) ================= */
+const urlOk = () => /^https:\/\/script\.google\.com\//.test(CONFIG.SCRIPT_URL);
+let flushing=false;
+function send(p){
+  if(!urlOk()){ console.warn('SCRIPT_URL бапталмаған, деректер жіберілмеді:',p); return; }
+  const q=lsJSON('queue',[]); q.push(p); lsSet('queue',JSON.stringify(q.slice(-50))); flush();
+}
+async function flush(){
+  if(flushing||!urlOk()) return; flushing=true;
+  let q=lsJSON('queue',[]);
+  while(q.length){
+    try{
+      await fetch(CONFIG.SCRIPT_URL,{method:'POST',mode:'no-cors',keepalive:true,
+        headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q[0])});
+      q.shift(); lsSet('queue',JSON.stringify(q));
+    }catch(e){ break; }
+  }
+  flushing=false;
+}
+window.addEventListener('online',flush);
+
+/* ================= КҮЙ ================= */
+let S=null, inTest=false, tick=null;
+const save = () => { if(S) lsSet('cur',JSON.stringify(S)); };
+const items = v => Q[v].flatMap(t=>t.items);
+const answered = a => a!==undefined && a!==null && a!=='';
+
+function score(st){
+  let raw=0; const det=[];
+  Q[st.variant].forEach(t=>t.items.forEach(it=>{
+    const g=st.answers[it.k], key=KEYS[st.variant][it.k];
+    let ok=false, shown='—';
+    if(it.type==='num'){ ok=eqRat(parseNum(g),parseNum(key)); if(answered(g)) shown=String(g).trim(); }
+    else { ok=(g===key); if(answered(g)) shown=plain(it.opts[g]); }
+    if(ok) raw++;
+    det.push(`${it.k}: ${shown} ${ok?'✓':'✗'}`);
+  }));
+  return {raw,detail:det.join(' | ')};
+}
+function payload(st,event,status){
+  const sc=score(st), pen=Math.min(sc.raw,st.hidden*CONFIG.PENALTY);
+  return {test:CONFIG.TEST_ID,event,status,attemptId:st.attemptId,name:st.name,cls:st.cls,variant:st.variant,
+    raw:sc.raw,penalty:pen,final:sc.raw-pen,max:CONFIG.MAX,hidden:st.hidden,
+    startedAt:new Date(st.start).toISOString(),durationSec:Math.round((Math.min(Date.now(),st.start+CONFIG.DURATION_MIN*60000)-st.start)/1000),
+    deviceId:st.deviceId,fp:st.fp,localAttempts:st.localNo,detail:sc.detail,ua:navigator.userAgent};
+}
+
+/* ================= БАСТАПҚЫ ТЕРЕЗЕ ================= */
+$('mSubject').textContent=CONFIG.SUBJECT;
+$('mTeacher').textContent=CONFIG.TEACHER;
+$('footStart').textContent=CONFIG.SUBJECT+' · 5Ә · ТЖБ №2';
+
+function validName(v){ const w=v.trim().split(/\s+/).filter(x=>x.length>=2); return w.length>=2; }
+function checkStart(){
+  const v=document.querySelector('input[name=var]:checked');
+  document.querySelectorAll('#varSeg label').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));
+  $('btnNext').disabled=!(validName($('fio').value)&&$('cls').value&&v);
+}
+$('fio').addEventListener('input',checkStart);
+$('cls').addEventListener('change',checkStart);
+document.querySelectorAll('input[name=var]').forEach(r=>r.addEventListener('change',checkStart));
+
+$('btnNext').addEventListener('click',()=>{
+  if($('btnNext').disabled) return;
+  // Аяқталмаған алдыңғы талпыныс болса — оны «тасталды» деп белгілейміз
+  const old=lsJSON('cur',null);
+  if(old && !old.finished){ old.finished=true; send(payload(old,'update','Тасталды (жаңа талпыныс басталды)')); }
+  const localNo=(+lsGet('count')||0)+1; lsSet('count',String(localNo));
+  S={attemptId:'A-'+uid(),name:$('fio').value.trim().replace(/\s+/g,' '),cls:$('cls').value,
+     variant:+document.querySelector('input[name=var]:checked').value,
+     deviceId:deviceId(),fp:fingerprint(),localNo,start:Date.now(),answers:{},hidden:0,page:1,finished:false};
+  save();
+  send(payload(S,'start','Басталды'));
+  enterTest();
+});
+
+function initStart(){
+  flush();
+  const cur=lsJSON('cur',null);
+  if(cur && !cur.finished){
+    const left=cur.start+CONFIG.DURATION_MIN*60000-Date.now();
+    if(left>0){
+      $('resumeBox').innerHTML=`<b>Аяқталмаған талпыныс бар.</b><br>${esc(cur.name)}, ${esc(cur.cls)}, ${cur.variant}-нұсқа. Қалған уақыт: <b>${mmss(left)}</b>.<br>
+        Бұл талпыныс тіркелген. Оны жалғастыруға болады; жаңадан бастасаңыз, бұл талпыныс тасталған болып есептеледі.
+        <div style="margin-top:10px"><button class="btn" id="btnResume">Талпынысты жалғастыру</button></div>`;
+      $('resumeBox').classList.remove('hidden');
+      $('btnResume').onclick=()=>{ S=cur; send(payload(S,'update','Аяқталмаған')); enterTest(); };
+    }else{
+      S=cur; finish('Уақыт бітті (бет жабылған)',true); S=null;
+      $('infoBox').textContent='Алдыңғы аяқталмаған талпыныстың уақыты бітті. Ол жабылып, нәтижесі мұғалімге жіберілді.';
+      $('infoBox').classList.remove('hidden');
+    }
+  }
+}
+
+/* ================= ТЕСТ ================= */
+function enterTest(){
+  inTest=true;
+  $('scrStart').classList.add('hidden'); $('scrResult').classList.add('hidden'); $('scrTest').classList.remove('hidden');
+  $('bWho').textContent=S.name+' · '+S.cls;
+  $('bVar').textContent=S.variant+'-нұсқа';
+  renderPage(); runTimer();
+}
+function renderPager(){
+  let h='';
+  for(let p=1;p<=CONFIG.PAGES;p++){
+    const its=Q[S.variant].filter(t=>t.page===p).flatMap(t=>t.items);
+    const done=its.every(i=>answered(S.answers[i.k]));
+    h+=`<button class="${p===S.page?'cur':''} ${done?'done':''}" data-p="${p}" aria-label="${p}-бет">${p}</button>`;
+  }
+  $('pager').innerHTML=h;
+  $('pager').querySelectorAll('button').forEach(b=>b.onclick=()=>{ S.page=+b.dataset.p; save(); renderPage(); });
+  const all=items(S.variant), n=all.filter(i=>answered(S.answers[i.k])).length;
+  $('bProg').textContent=`Жауап: ${n} / ${all.length}`;
+}
+function renderPage(){
+  const tasks=Q[S.variant].filter(t=>t.page===S.page);
+  $('pageTitle').textContent=`${S.page}-бет / ${CONFIG.PAGES} · ${PAGE_TITLES[S.page]}`;
+  let h='';
+  tasks.forEach(t=>{
+    h+=`<div class="task"><div class="th"><h3>${t.no}-тапсырма</h3><span class="pts">${t.items.length} балл</span></div>
+        <div class="txt">${fr(t.text)}</div>`;
+    t.items.forEach(it=>{
+      h+=`<div class="item">${it.label?`<div class="il">${fr(it.label)}</div>`:''}`;
+      if(it.type==='num'){
+        const v=S.answers[it.k]||'';
+        h+=`<input class="ans" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false"
+              data-k="${it.k}" value="${esc(v)}" placeholder="Жауабы">
+            <div class="keys" data-for="${it.k}">
+              <button type="button" data-ins="/">/</button>
+              <button type="button" data-ins="-">−</button>
+              <button type="button" data-ins=" ">бос орын</button>
+              <button type="button" data-ins="BS">⌫</button>
+            </div>
+            <div class="preview" id="pv-${it.k}"></div>`;
+      }else{
+        const letters=['A','B','C','D'];
+        h+=`<div class="opts ${it.type==='cmp'?'cmp':''}">`;
+        it.opts.forEach((o,i)=>{
+          const sel=S.answers[it.k]===i;
+          h+=`<label class="opt ${sel?'sel':''}"><input type="radio" name="r-${it.k}" data-k="${it.k}" value="${i}" ${sel?'checked':''}>
+              <span class="mk"></span>${it.type==='cmp'?'':`<span class="let">${letters[i]})</span>`}<span>${fr(o)}</span></label>`;
+        });
+        h+='</div>';
+      }
+      h+='</div>';
+    });
+    h+='</div>';
+  });
+  $('pageBody').innerHTML=h;
+
+  $('pageBody').querySelectorAll('input.ans').forEach(inp=>{
+    updPreview(inp);
+    inp.addEventListener('input',()=>{ S.answers[inp.dataset.k]=inp.value; save(); updPreview(inp); renderPager(); });
+  });
+  $('pageBody').querySelectorAll('.keys button').forEach(b=>{
+    b.addEventListener('pointerdown',e=>e.preventDefault());   // фокус өрісте қалсын
+    b.addEventListener('mousedown',e=>e.preventDefault());
+    b.addEventListener('click',()=>{
+      const inp=$('pageBody').querySelector(`input.ans[data-k="${b.parentNode.dataset.for}"]`);
+      const v=inp.value, s=inp.selectionStart??v.length, e=inp.selectionEnd??v.length, ins=b.dataset.ins;
+      let nv,pos;
+      if(ins==='BS'){ if(s!==e){ nv=v.slice(0,s)+v.slice(e); pos=s; } else { nv=v.slice(0,Math.max(0,s-1))+v.slice(s); pos=Math.max(0,s-1); } }
+      else { nv=v.slice(0,s)+ins+v.slice(e); pos=s+ins.length; }
+      inp.value=nv; inp.focus(); try{ inp.setSelectionRange(pos,pos); }catch(_){}
+      inp.dispatchEvent(new Event('input'));
+    });
+  });
+  $('pageBody').querySelectorAll('input[type=radio]').forEach(r=>{
+    r.addEventListener('change',()=>{
+      S.answers[r.dataset.k]=+r.value; save();
+      r.closest('.opts').querySelectorAll('.opt').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));
+      renderPager();
+    });
+  });
+  $('btnPrev').disabled=S.page===1;
+  $('btnFwd').textContent=S.page===CONFIG.PAGES?'Тестті аяқтау':'Келесі →';
+  renderPager();
+  window.scrollTo(0,0);
+}
+function updPreview(inp){
+  const pv=$('pv-'+inp.dataset.k), v=inp.value.trim();
+  if(!v){ pv.innerHTML=''; pv.classList.remove('err'); return; }
+  const r=parseNum(v);
+  if(r){ pv.classList.remove('err'); pv.innerHTML='Сіздің жауабыңыз: '+fr(previewText(v)); }
+  else { pv.classList.add('err'); pv.textContent='Жазылуы дұрыс емес. Мысалы: 3/4, 2 3/4 немесе 5'; }
+}
+function previewText(v){
+  let s=v.replace(/[−–—]/g,'-').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ').trim(), neg='';
+  if(s[0]==='-'){ neg='−'; s=s.slice(1).trim(); }
+  let m;
+  if((m=s.match(/^(\d+) (\d+)\/(\d+)$/))) return neg+`[${m[1]} ${m[2]}/${m[3]}]`;
+  if((m=s.match(/^(\d+)\/(\d+)$/))) return neg+`[${m[1]}/${m[2]}]`;
+  return neg+s;
+}
+$('btnPrev').onclick=()=>{ if(S.page>1){ S.page--; save(); renderPage(); } };
+$('btnFwd').onclick=()=>{
+  if(S.page<CONFIG.PAGES){ S.page++; save(); renderPage(); return; }
+  const left=items(S.variant).filter(i=>!answered(S.answers[i.k])).length;
+  modal(`<h3>Тестті аяқтау</h3>
+    <p>${left?`Жауап берілмеген сұрақтар: <b>${left}</b>.<br>`:'Барлық сұрақтарға жауап берілді.<br>'}
+    Аяқтағаннан кейін жауаптарды өзгерту мүмкін емес. Тестті аяқтайсыз ба?</p>`,
+    [{t:'Оралу',ghost:true},{t:'Аяқтау',fn:()=>finish('Аяқталды')}]);
+};
+
+function runTimer(){
+  clearInterval(tick);
+  const end=S.start+CONFIG.DURATION_MIN*60000;
+  const f=()=>{ const l=end-Date.now(); $('bTimer').textContent=mmss(l); $('bTimer').classList.toggle('low',l<=5*60000);
+    if(l<=0){ clearInterval(tick); closeModal(); finish('Уақыт бітті'); } };
+  f(); tick=setInterval(f,1000);
+}
+
+/* --- Бетті жасыруды бақылау --- */
+document.addEventListener('visibilitychange',()=>{
+  if(!inTest||!S||S.finished) return;
+  if(document.hidden){
+    S.hidden++; save();
+    send(payload(S,'update','Аяқталмаған'));
+  }else{
+    modal(`<h3>Ескерту!</h3>
+      <p>Сіз тест бетінен шықтыңыз немесе оны жасырдыңыз. Бұл мұғалімге тіркелді.</p>
+      <p><b>Әр шыққан сайын қорытынды баға 1 баллға төмендетіледі.</b><br>Барлығы шыққан саны: <b>${S.hidden}</b>.</p>
+      <p>Тест жалғасуда, уақыт тоқтамайды.</p>`,[{t:'Түсіндім, жалғастыру'}],true);
+  }
+});
+
+/* --- Аяқтау --- */
+function finish(status,silent){
+  if(!S||S.finished&&!silent) return;
+  clearInterval(tick); inTest=false; S.finished=true;
+  const p=payload(S,'finish',status);
+  send(p); lsDel('cur');
+  if(silent) return;
+  $('scrTest').classList.add('hidden'); $('scrResult').classList.remove('hidden');
+  $('resBody').innerHTML=`<h2>Тест аяқталды</h2>
+    <p style="color:var(--muted);margin:6px 0 0">${esc(S.name)} · ${esc(S.cls)} · ${S.variant}-нұсқа</p>
+    <div class="score">${p.final} / ${CONFIG.MAX}</div>
+    <table>
+      <tr><td>Дұрыс жауаптар үшін балл</td><td>${p.raw}</td></tr>
+      <tr><td>Бетті жасыру саны</td><td>${p.hidden}</td></tr>
+      <tr><td>Айып балл</td><td>${p.penalty?'−'+p.penalty:'0'}</td></tr>
+      <tr><td>Қорытынды балл</td><td><b>${p.final}</b></td></tr>
+      <tr><td>Күйі</td><td>${esc(status)}</td></tr>
+    </table>
+    <p style="margin-top:16px;color:var(--muted);font-size:.9rem">Нәтиже мұғалімге жіберілді. Бетті жабуға болады.</p>`;
+  window.scrollTo(0,0);
+}
+
+/* --- Модаль терезе --- */
+function modal(html,btns,warn){
+  $('modalBox').className='box'+(warn?' warn':'');
+  $('modalBox').innerHTML=html+'<div class="acts"></div>';
+  const acts=$('modalBox').querySelector('.acts');
+  btns.forEach(b=>{ const el=document.createElement('button'); el.className='btn'+(b.ghost?' ghost':''); el.textContent=b.t;
+    el.onclick=()=>{ closeModal(); b.fn&&b.fn(); }; acts.appendChild(el); });
+  $('modal').classList.remove('hidden');
+}
+function closeModal(){ $('modal').classList.add('hidden'); }
+
+initStart();
+</script>
+</body>
+</html>
